@@ -1,5 +1,4 @@
 
-
 name: Build JARVIS APK
 
 on:
@@ -22,7 +21,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-36-ext1 build-tools;36.0.0'
+          packages: |
+            platform-tools
+            platforms;android-36-ext1
+            build-tools;36.0.0
 
       - name: Extract ZIP
         run: |
@@ -40,3 +42,4 @@ jobs:
         with:
           name: JARVIS-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+
